@@ -1,0 +1,17 @@
+version: "3.8"
+
+services:
+  podcast-reviews:
+    build: .
+    container_name: podcast-reviews-scraper
+    ports:
+      - "8080:5000"
+    volumes:
+      # Persistent storage for SQLite database
+      # For Unraid: /mnt/user/appdata/podcast-reviews:/data
+      - ./data:/data
+    environment:
+      - PORT=5000
+      - SYNC_HOUR=3      # Daily sync at 3:00 AM
+      - SYNC_MINUTE=0
+    restart: unless-stopped
