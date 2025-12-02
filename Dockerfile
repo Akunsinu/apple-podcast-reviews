@@ -15,12 +15,12 @@ RUN mkdir -p /data
 
 # Set environment variables
 ENV DATA_DIR=/data
-ENV PORT=5000
+ENV PORT=7000
 ENV SYNC_HOUR=3
 ENV SYNC_MINUTE=0
 
 # Expose the web port
-EXPOSE 5000
+EXPOSE 7000
 
 # Run the web GUI
 CMD ["python", "app.py"]
